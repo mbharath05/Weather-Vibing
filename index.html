@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>🌈 Weather Vibing</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="nav-logo">🌈 Weather Vibing </div>
+        <div class="nav-tag">Weather Vibe Corner</div>
+      </div>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+          <li><a href="#" data-page="vibe" class="nav-link">Weather Vibe</a></li>
+          <li><a href="#" data-page="gallery" class="nav-link">Mood Gallery</a></li>
+          <li><a href="#" data-page="about" class="nav-link">About</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="home-hero card glass">
+          <div class="hero-top">
+            <div class="hero-emoji" id="homeEmoji">🌦️</div>
+            <div class="hero-title">Welcome to Weather Vibing</div>
+          </div>
+          <p class="hero-desc">
+            Our weather app is a whole vibe! 🌦️ We're here to help you get in sync with the atmosphere, one laugh and sunny day at a time.
+            Explore coastal breezes that make you feel like a main character, rainy moods perfect for a cozy blanket binge-watch 🍿, and sunny vibes so good they practically demand a happy dance. 
+            We even throw in cultural whispers and funny little facts to keep things interesting. 😜 Because let's face it, your forecast should be as awesome as you are!
+          </p>
+          <div class="hero-actions">
+            <button id="startBtn" class="btn primary" data-page="vibe">✨ Start Exploring</button>
+            <button id="randomBtn" class="btn ghost">🎲 Surprise Me</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="vibe" class="page">
+        <div class="vibe-wrap">
+          <div class="vibe-left card glass">
+            <h2>📍 Choose Location & Time</h2>
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="stateSelect">State</label>
+                <select id="stateSelect" aria-label="State select"></select>
+              </div>
+              <div class="input-group">
+                <label for="citySelect">City</label>
+                <select id="citySelect" disabled aria-label="City select">
+                  <option value="">Select City...</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="dateInput">Date</label>
+                <input id="dateInput" type="date" />
+              </div>
+              <div class="input-group">
+                <label for="timeInput">Time</label>
+                <input id="timeInput" type="time" />
+              </div>
+              <div class="input-group full-width">
+                <label for="moodSlider">Intensity</label>
+                <input id="moodSlider" type="range" min="1" max="10" value="5" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button id="checkBtn" class="btn primary">🔍 Check Vibe</button>
+              <button id="saveBtn" class="btn ghost">💾 Save Vibe</button>
+            </div>
+          </div>
+          <div class="vibe-right card glass">
+            <h2>✨ Your Weather Vibe</h2>
+            <div class="vibe-result-wrap">
+              <div class="vibe-icon">
+                <div class="main-emoji" id="mainEmoji"></div>
+              </div>
+              <div class="vibe-main">
+                <div class="vibe-location" id="vibeLocation">...</div>
+                <div class="vibe-text" id="vibeText">...</div>
+              </div>
+            </div>
+            <div class="vibe-details-flex">
+              <div class="whispers" id="whispers">
+                <div class="whisper-item">
+                  <div class="whisper-icon">💭</div>
+                  <div class="whisper-text" id="suggestion">...</div>
+                </div>
+              </div>
+              <div class="fun-fact" id="funBlock">
+                <div class="fun-top">
+                  <div class="fun-icon" id="funIcon">💡</div>
+                  <div class="fun-title" id="funTitle">Fun fact about the city</div>
+                </div>
+                <div class="fun-text" id="funText">...</div>
+              </div>
+            </div>
+          </div>
+          <div class="search-history card glass">
+            <h3>My Vibe History</h3>
+            <div class="last-search" id="lastSearch"></div>
+            <div class="search-gallery" id="savedSearches"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="page">
+        <div class="gallery-controls card glass">
+          <input id="gallerySearch" placeholder="Search by city or vibe..." />
+          <select id="galleryFilter"><option value="">All Vibes</option></select>
+          <button id="galleryReset" class="btn ghost">Reset</button>
+        </div>
+        <div class="gallery-content" id="gallery-content-list"></div>
+      </section>
+
+      <section id="about" class="page">
+        <div class="about-content card glass">
+          <h2>🌟 About Weather Vibing</h2>
+          <p>
+            We don't just check the weather, we vibe with it. This is our cozy corner, where every forecast is a new feeling to explore.
+          </p>
+          <ul>
+            <li>Welcome to the Weather Vibe Corner 🌤️, where we believe every forecast has its own unique mood.</li>
+            <li>We're not just about temperatures and rain chances; we're about the feeling the weather brings 🌬️.</li>
+            <li>Think of us as your guide to a better day, rain or shine ☀️.  </li>
+            <li>We celebrate the cozy calm of a rainy afternoon ☕, the hopeful energy of a sunny morning ✨, and mysterious beauty of a foggy day 🌫️. </li>
+            <li>Our goal is to help you connect with the world around you, one forecast at a time 🗺️. </li>
+            <li>Whether you're planning an adventure 🏞️ or a lazy day indoors 🛋️, we've got the vibe to match! </li>
+            <li>From golden hour glows 🌅 to the dramatic skies of a thunderstorm ⛈️, we find the beauty in every climate.</li>
+            <li>We believe there's no such thing as "bad" weather, just different moods to embrace 🤗. </li>
+            <li>So, let's stop checking the weather and start vibing with it 🕺. </li>
+            <li>This is your daily dose of sunshine, clouds, and good vibes! 😊  </li>
+          </ul>
+          <div class="credits">
+            <small>Built for Weather Prediction • From Team Weather Vibing</small>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>© Weather Vibing</div>
+      <div class="footer-right"> ☮ Just vibin</div>
+    </footer>
+  </div>
+  <div id="effects"></div>
+</body>
+</html>
